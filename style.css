@@ -1,51 +1,393 @@
-html{
-  margin: 0;
-  padding: 0;
+/* =================================
+   GLOBAL DESIGN
+================================= */
+
+:root {
+  --paper: #faf8f1;
+  --background: #f3f0e8;
+  --navy: #001d6e;
+  --heading: #17233c;
+  --body: #56564f;
+  --muted: #85847c;
+  --border: #dedacf;
 }
-body {
-  min-height: 3000px;
-  font-family: Comic sans ms;
+
+html {
   scroll-behavior: smooth;
 }
 
-
-.jumbotron {
-  padding-top: 6rem;
-  height: 100%;
-  width: 100%;
-  background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url(img/small-memory-lp.webp);
-  background-size: cover;
-  background-position: absolute;
-  color: #ffffff;
-  border: 0;
-}
-
-#wive1{
-  border-bottom: -5px;
-}
-
-#projects {
-  background-color: #c4ddff;
-}
-
-.card {
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-}
-
-footer {
-  background-color: #001d6e;
+body {
+  background-color: var(--background);
+  color: var(--body);
+  font-family: Georgia, serif;
 }
 
 section {
-  padding-top: 5rem;
+  padding-top: 80px;
+  padding-bottom: 80px;
 }
 
-h1,
-h2 {
-  font-weight: bold;
+section h2 {
+  color: var(--heading);
+  font-family: Georgia, serif;
+  font-size: 38px;
+  font-weight: 500;
+  margin-bottom: 35px;
 }
-.card:hover {
+
+/* =================================
+   NAVBAR
+================================= */
+
+.navbar {
+  background-color: var(--paper) !important;
+  border-bottom: 1px solid var(--border);
+  box-shadow: none !important;
+  padding: 18px 0;
+}
+
+.navbar-brand {
+  color: var(--navy) !important;
+  font-family: Georgia, serif;
+  letter-spacing: 2px;
+  font-size: 17px;
+}
+
+.navbar .nav-link {
+  color: var(--muted) !important;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-left: 15px;
+  transition: 0.3s;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: var(--navy) !important;
+}
+
+.navbar-toggler {
+  border-color: var(--border);
+}
+
+.navbar-toggler-icon {
+  filter: invert(1);
+}
+
+/* =================================
+   HERO / JUMBOTRON
+================================= */
+
+.jumbotron {
+  background-color: var(--paper);
+  padding-top: 140px;
+  padding-bottom: 0;
+}
+
+#profile {
+  width: 165px;
+  height: 165px;
+  object-fit: cover;
+  border: 5px solid white;
+  box-shadow: 0 8px 25px rgba(0, 29, 110, 0.1);
+}
+
+.jumbotron h1 {
+  color: var(--heading);
+  font-family: Georgia, serif;
+  font-weight: 500;
+  margin-top: 25px;
+}
+
+.jumbotron .lead {
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+.jumbotron svg {
+  display: block;
+  margin-top: 50px;
+}
+
+.jumbotron svg path {
+  fill: var(--background);
+}
+
+/* =================================
+   ABOUT SECTION
+================================= */
+
+#about {
+  background-color: var(--background);
+}
+
+#about .row.justify-content-center {
+  gap: 20px;
+}
+
+#about .row.justify-content-center > div {
+  background-color: var(--paper);
+  border: 1px solid var(--border);
+  padding: 30px;
+  border-radius: 3px;
+  margin: 0 10px;
+}
+
+#about p {
+  color: var(--body);
+  font-family: Georgia, serif;
+  font-size: 15px;
+  line-height: 2;
+  text-align: left;
+}
+
+#about .btn {
+  background-color: var(--navy);
+  border: none;
+  border-radius: 2px;
+  padding: 10px 22px;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-top: 10px;
+}
+
+#wive1 path {
+  fill: var(--paper);
+}
+
+/* =================================
+   POETRY SECTION
+================================= */
+
+/* Poetry card */
+.poetry-card {
+  background: #faf8f1;
+  border: 1px solid #dedacf;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  min-height: 310px;
+  transition: 0.3s ease;
+}
+
+.poetry-card:hover {
+  border-color: #001d6e;
+  transform: translateY(-5px);
+}
+
+.poetry-number,
+.poetry-date,
+.poetry-modal-label {
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #85847c;
+}
+
+.poetry-card-content {
+  margin: auto 0;
+  padding: 30px 0;
+}
+
+.poetry-category {
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  color: #001d6e;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.poetry-card h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 29px;
+  color: #17233c;
+  margin: 12px 0;
+}
+
+.poetry-preview {
+  font-family: "Lora", serif;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #56564f;
+}
+
+.poetry-read-btn {
+  background: none;
+  border: none;
+  border-bottom: 1px solid #001d6e;
+  color: #001d6e;
+  padding: 8px 0;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
   cursor: pointer;
-  transform: scale(102.5%);
-  transition: ease-in-out;
+}
+
+.poetry-read-btn span {
+  margin-left: 8px;
+}
+
+/* Poetry modal */
+.poetry-modal {
+  background: #faf8f1;
+  border: 1px solid #dedacf;
+  border-radius: 0;
+}
+
+.poetry-modal .modal-header {
+  padding: 22px 28px;
+  border-bottom: 1px solid #dedacf;
+}
+
+.poetry-modal .modal-body {
+  padding: 40px 45px;
+}
+
+.poetry-modal h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 38px;
+  color: #17233c;
+  margin-top: 14px;
+}
+
+.poetry-divider {
+  width: 45px;
+  height: 2px;
+  background: #001d6e;
+  margin: 22px 0;
+}
+
+.poetry-full-text {
+  font-family: "Lora", serif;
+  font-size: 15px;
+  line-height: 2.1;
+  color: #56564f;
+  white-space: pre-line;
+}
+
+.poetry-modal .modal-footer {
+  padding: 18px 28px;
+  border-top: 1px solid #dedacf;
+  justify-content: space-between;
+}
+
+.poetry-modal .modal-footer span {
+  font-size: 11px;
+  color: #85847c;
+}
+
+.modal-close-btn {
+  background: none;
+  border: none;
+  color: #001d6e;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+@media (max-width: 576px) {
+  .poetry-modal .modal-body {
+    padding: 28px 24px;
+  }
+
+  .poetry-modal h2 {
+    font-size: 31px;
+  }
+}
+
+/* =================================
+   CONTACT SECTION
+================================= */
+
+#contact {
+  background-color: var(--background);
+}
+
+#contact form {
+  background-color: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 35px;
+}
+
+#contact .form-label {
+  color: var(--heading);
+  font-size: 13px;
+}
+
+#contact .form-control {
+  background-color: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 12px;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  box-shadow: none;
+}
+
+#contact .form-control:focus {
+  border-color: var(--navy);
+}
+
+#contact .btn {
+  background-color: var(--navy) !important;
+  border: none !important;
+  border-radius: 2px;
+  padding: 11px 25px;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+#contact svg path {
+  fill: var(--navy);
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+  background-color: var(--navy);
+  padding-top: 20px;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+footer a {
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: #d4d9e7 !important;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 767px) {
+  section {
+    padding-top: 55px;
+    padding-bottom: 55px;
+  }
+
+  section h2 {
+    font-size: 30px;
+  }
+
+  .jumbotron {
+    padding-top: 120px;
+  }
+
+  #about .row.justify-content-center > div {
+    margin: 0 12px 15px;
+  }
+
+  #contact form {
+    padding: 22px;
+  }
 }
